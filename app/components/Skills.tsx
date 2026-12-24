@@ -47,13 +47,12 @@ export default function Skills() {
                   lg:text-3xl
                 "
               >
-                <span
+                <span 
                   className="
                     mx-[2.6vw]
                     text-xl text-accent
                   "
                 >
-                  ✳
                 </span>
 
                 {skill}
