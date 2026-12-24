@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Times New Roman", serif;
+  --font-display: "Bodoni Moda", serif;
+  --font-masthead: "UnifrakturMaguntia", serif;
+
+  --color-paper: #f8f6ee;
+  --color-ink: #191915;
+  --color-accent: #bc301d;
+
+  --animate-ticker: ticker 50s linear infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Dark mode */
+
+@custom-variant dark (&:where(.night, .night *));
+
+.night {
+  --color-paper: #191916;
+  --color-ink: #f8f6ee;
+  --color-accent: #ff8068;
+}
+
+/* Global styles */
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  a,
+  button,
+  summary {
+    @apply cursor-pointer transition-colors;
+  }
+
+  a,
+  button {
+    @apply font-bold hover:text-accent;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  small {
+    @apply text-xs font-bold uppercase tracking-widest text-accent;
+  }
+
+  h4 {
+    @apply font-serif text-3xl font-bold tracking-tight leading-tight lg:text-4xl;
+  }
+
+  p {
+    @apply text-pretty leading-relaxed;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+}
+
+/* Reusable components */
+
+@layer components {
+  .press-button {
+    @apply inline-flex items-center justify-center
+    gap-2 rounded-xs border border-ink
+    px-3 py-3 text-sm
+    lg:px-6 lg:text-base
+    hover:border-accent hover:bg-accent hover:text-white;
+  }
+
+  .byline {
+    @apply flex flex-wrap gap-5 underline underline-offset-4;
+  }
+}
+
+/* Newspaper texture */
+
+.paper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  opacity: 0.105;
+}
+
+/* Print layout */
+
+@media print {
+  .paper {
+    --color-paper: white;
+    --color-ink: black;
+    --color-accent: black;
+  }
+
+  .paper::after,
+  footer,
+  nav,
+  button,
+  figure,
+  img,
+  dialog,
+  .press-button,
+  .byline,
+  summary svg {
+    display: none !important;
+  }
+
+  section,
+  header {
+    padding-block: 5pt !important;
+  }
+
+  section,
+  section > div {
+    display: block !important;
+  }
+
+  article,
+  section div {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  header a {
+    font-size: 15pt !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  p,
+  em,
+  small {
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  details > div {
+    display: none !important;
+  }
+}
